@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "planmap": {
+      "type": "http",
+      "url": "${PLANMAP_MCP_URL:-https://mcp.planmap.com/mcp}",
+      "headers": {
+        "X-API-Key": "${PLANMAP_API_KEY}"
+      }
+    }
+  }
+}

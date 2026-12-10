@@ -1,0 +1,17 @@
+{
+  "name": "planmap",
+  "description": "PlanMap for AI agents: the PlanMap MCP server, a skill and slash commands.",
+  "owner": {
+    "name": "Sapience Software",
+    "url": "https://planmap.com"
+  },
+  "plugins": [
+    {
+      "name": "planmap",
+      "source": "./plugins/planmap",
+      "description": "Plan, track and share your PlanMap plans from Claude Code: the PlanMap MCP server, a skill that teaches PlanMap, and five workflow commands.",
+      "category": "productivity",
+      "homepage": "https://planmap.com/docs/agents"
+    }
+  ]
+}

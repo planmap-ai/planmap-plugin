@@ -1,0 +1,21 @@
+{
+  "name": "planmap",
+  "version": "1.0.0",
+  "description": "Plan, track and share your PlanMap plans from Claude Code: the PlanMap MCP server, a skill that teaches PlanMap, and five workflow commands.",
+  "author": {
+    "name": "Sapience Software",
+    "url": "https://planmap.com"
+  },
+  "homepage": "https://planmap.com/docs/agents",
+  "repository": "https://github.com/SapienceSoftware/planmap-plugin",
+  "license": "MIT",
+  "keywords": [
+    "planmap",
+    "planning",
+    "goals",
+    "progress",
+    "roadmap",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://planmap.com/privacy"
+}
