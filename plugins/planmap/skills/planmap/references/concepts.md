@@ -40,14 +40,23 @@ the goals that come directly after it on the route; an optional goal never block
 is marked Optional (with a dashed outline). New goals are required unless you send `isRequired: false`. Make a goal
 optional only when skipping it is really fine.
 
-### Tasks (not available over MCP)
+### Tasks
 
 A goal can hold an ordered **checklist of tasks** (a title, an optional due date and
 instructions). Each person ticks tasks for themselves and can add a short completion note.
 Tasks **never change plan progress**: a goal is done only when the goal itself is marked done.
 A step of the route is still a goal of its own, never a task.
 
-The MCP server has **no task tools**. Tell the user to add or tick tasks in the PlanMap app.
+Over MCP (look for these names in the tool list):
+- Read: `goal_tasks_list` (a goal's tasks in order, with your own ticks and notes). `plan_get`
+  also returns each goal's tasks, without ticks.
+- Write (editors): `goal_task_add`, `goal_tasks_add` (up to 50 at once; it stops at the first
+  error and names what was added), `goal_task_update` (`clear` removes `dueDate` or
+  `instructions`), `goal_tasks_reorder`, `goal_task_delete` (permanent: only restoring an
+  older plan version brings it back, so confirm first). `plan_create` goals accept `tasks`.
+- Your own progress: `goal_task_done_set` (tick or untick) and `goal_task_note_set`. Personal
+  keys only.
+- `dueDate` is a calendar date (`YYYY-MM-DD`).
 
 ## The route
 

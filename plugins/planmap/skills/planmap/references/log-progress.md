@@ -35,8 +35,9 @@ finished work with them, and it should show in PlanMap.
 - **A comment** on a goal (look for `goal_comment_add`): everyone who can read the plan sees
   it, and the plan's author (and the author of a comment you reply to) is notified, so confirm
   the text.
-- **Tasks:** ticking checklist tasks is not possible over MCP, and tasks never change
-  progress. Tell the user to tick them in the app if they want to.
+- **Tasks:** tick finished checklist tasks with `goal_task_done_set` (and a short note with
+  `goal_task_note_set` if the user gave one). Tasks never change progress: the goal is done
+  only when you complete the goal itself.
 
 ## Notes
 

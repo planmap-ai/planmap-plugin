@@ -25,13 +25,14 @@ plan for it.
    added without placement goes at the end and is connected from every goal that has no next
    goal, so adding them one after another builds a chain. For parallel goals, place each with
    the ids the earlier calls returned (after a goal, or with explicit predecessors and
-   successors). Put the guide text (markdown) in the goal when you have useful content.
+   successors). Put the guide text (markdown) in the goal when you have useful content, and
+   concrete to-dos as tasks (`goal_tasks_add`, with due dates when they matter), not as a
+   checklist in the guide.
 6. **Check the route.** Read the plan graph (look for `plan_graph_get`) and compare it with the
    draft. Fix a wrong connection with the connect and disconnect tools, or, for a bigger
    change, send the whole order and connection list at once (`plan_set_graph`).
 7. **Report back:** the plan's title, the goals in order, and links from `public_urls_get`
-   (the in-app Map and editor). Mention that tasks (checklists inside goals) are added in the
-   PlanMap app.
+   (the in-app Map and editor).
 
 ## Alternative: let PlanMap AI draft it (PAID)
 
