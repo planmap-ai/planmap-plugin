@@ -19,7 +19,7 @@ The agent follows [SETUP.md](SETUP.md) for the host it runs in.
 
 | Host | MCP server | Skill |
 |---|---|---|
-| Claude Code | `claude plugin marketplace add SapienceSoftware/planmap-plugin` then `claude plugin install planmap@planmap` | included in the plugin |
+| Claude Code | `claude plugin marketplace add planmap-ai/planmap-plugin` then `claude plugin install planmap@planmap` | included in the plugin |
 | Claude Desktop, claude.ai | Customize → Connectors → Add custom connector, URL `https://mcp.planmap.com/mcp`, header `x-api-key` | upload a zip of the skill folder ([how](SETUP.md#claude-desktop-and-claudeai)) |
 | OpenCode | `opencode mcp add planmap --url https://mcp.planmap.com/mcp --header 'X-API-Key={env:PLANMAP_API_KEY}'` | `~/.agents/skills` |
 | Codex CLI | `[mcp_servers.planmap]` with `env_http_headers` in `~/.codex/config.toml` ([how](SETUP.md#codex-cli)) | `~/.agents/skills` |
@@ -32,7 +32,7 @@ The agent follows [SETUP.md](SETUP.md) for the host it runs in.
 Skill install for `~/.agents/skills` (change the path for another skills folder):
 
 ```sh
-mkdir -p ~/.agents/skills && curl -fsSL https://github.com/SapienceSoftware/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.agents/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
+mkdir -p ~/.agents/skills && curl -fsSL https://github.com/planmap-ai/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.agents/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
 ```
 
 ## What is in here
