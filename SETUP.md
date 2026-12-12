@@ -274,6 +274,22 @@ Add a remote (Streamable HTTP) server named `planmap` with the URL
 that host's way of referring to an environment variable. Install the skill folder wherever the
 host reads Agent Skills (a folder `planmap` containing `SKILL.md`).
 
+### Your agent name (optional)
+
+PlanMap can assign a goal's tasks to the user or to you, shown as `@Ben` / `@Claude`. Ask the user
+what to call you in PlanMap (suggest your own name), then add it to the server config as a second
+header next to `X-API-Key`: `X-Agent-Name: <name>` (1–40 characters). Hosts that can't send custom
+headers can put it on the URL instead: `https://mcp.planmap.com/mcp?agent=<name>`. Examples:
+
+- Claude Code: add `--header 'X-Agent-Name: Claude'` to the `claude mcp add` command.
+- Claude Desktop / claude.ai: connector URL `https://mcp.planmap.com/mcp?agent=Claude`.
+- OpenCode, Cursor, VS Code, OpenClaw, xAI API: add `"X-Agent-Name": "<name>"` to `headers`.
+- Codex CLI: `http_headers = { "X-Agent-Name" = "Codex" }` next to `env_http_headers`.
+- Hermes Agent: `X-Agent-Name: "Hermes"` under `headers:`.
+- Grok CLI: add `--header 'X-Agent-Name: Grok'`.
+
+The name is never a secret. Without it, everything works except assigning tasks to yourself.
+
 ## 5. Verify
 
 Restart the agent, then:
@@ -282,6 +298,7 @@ Restart the agent, then:
    `plan_list`, `progress_get`, `universe_get`).
 2. Ask PlanMap for the user's plans (look for `universe_get` or `plan_list`) and show their
    titles. A new account may have none yet; an empty list is a working setup.
+3. If you set an agent name, call `agent_name_get`; it returns the name PlanMap received.
 
 If the server **fails to connect** (401 Unauthorized; some hosts say "auth required", offer
 to sign in, or report an OAuth or client registration error) or lists no tools, the key is missing, mistyped or revoked. PlanMap has no
