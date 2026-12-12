@@ -31,5 +31,6 @@ This workflow only reads; it changes nothing.
 - Progress is the user's own. A shared plan can be at a different point for every member.
 - Goals in a plan with progress tracking off are reference material: there is nothing to
   complete, so describe it rather than reporting a percentage.
-- Task checklists inside goals are not visible over MCP; do not report on them.
+- Task checklists: `goal_tasks_list` shows which of a goal's tasks the user has ticked;
+  mention open tasks on the goal they're at. Ticked tasks never make a goal done.
 - Links: use `public_urls_get` for a plan's Map or Board link; never build URLs by hand.

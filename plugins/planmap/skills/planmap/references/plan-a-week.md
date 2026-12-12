@@ -32,5 +32,5 @@ The user wants to decide what to work on this week (or another period) across th
 - Do not mark anything done in this workflow; that is `references/log-progress.md`.
 - Organization keys cannot read or change progress. With one, plan from the plan content only and
   say that each person tracks their own progress.
-- If the user wants a checklist for a goal, tell them tasks are added in the PlanMap app; the MCP
-  server cannot add them.
+- If the user wants a checklist for a goal, add it as tasks (`goal_tasks_add`); confirm the
+  items first.

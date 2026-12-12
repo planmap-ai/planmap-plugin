@@ -53,9 +53,10 @@ first change to a plan.
   tool that returns them (look for `public_urls_get`: the plan's in-app Map, Board and editor,
   a goal page, and the public page). Never build PlanMap URLs by hand. A public page (`/p/...`)
   only opens for others when the plan is shared by link or public.
-- **Tasks are not available here.** A goal can hold a checklist of tasks in the PlanMap app, but
-  the MCP server has no task tools. Tell the user to add or tick tasks in the app; never pretend
-  to have done it, and never turn tasks into goals unless the user asks.
+- **Checklists go in tasks, not in the guide.** A goal can hold an ordered checklist of tasks
+  (look for `goal_tasks_add`, `goal_tasks_list`, `goal_task_update`). Put concrete to-dos there,
+  not as `- [ ]` lines in the guide, and never turn tasks into goals unless the user asks.
+  Ticking a task (`goal_task_done_set`) is the user's own progress and never completes the goal.
 
 ## Security
 
