@@ -7,7 +7,7 @@
     "url": "https://planmap.com"
   },
   "homepage": "https://planmap.com/docs/agents",
-  "repository": "https://github.com/SapienceSoftware/planmap-plugin",
+  "repository": "https://github.com/planmap-ai/planmap-plugin",
   "license": "MIT",
   "keywords": [
     "planmap",

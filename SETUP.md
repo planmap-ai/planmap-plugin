@@ -7,7 +7,7 @@ the agent to follow, with the user doing the two steps that involve the key.
 - MCP server: `https://mcp.planmap.com/mcp` (Streamable HTTP)
 - Authentication: the header `X-API-Key` with the user's personal PlanMap API key
 - Skill: the folder `plugins/planmap/skills/planmap` of
-  https://github.com/SapienceSoftware/planmap-plugin
+  https://github.com/planmap-ai/planmap-plugin
 
 **Rules for the agent:** never ask the user to paste the key into the chat, never print, echo or
 log it, and never write it into a file yourself. The user stores it as the environment variable
@@ -53,7 +53,7 @@ Find the section for the host you are running in. Most hosts read skills from
 `~/.agents/skills`; this one line installs the skill there (it needs `curl` and `tar`):
 
 ```sh
-mkdir -p ~/.agents/skills && curl -fsSL https://github.com/SapienceSoftware/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.agents/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
+mkdir -p ~/.agents/skills && curl -fsSL https://github.com/planmap-ai/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.agents/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
 ```
 
 The result is `~/.agents/skills/planmap/SKILL.md` plus its `references/` folder. To install into
@@ -65,11 +65,11 @@ The plugin brings the MCP server, the skill and five commands (`/planmap:plan-go
 `/planmap:review`, `/planmap:week`, `/planmap:log`, `/planmap:team`):
 
 ```sh
-claude plugin marketplace add SapienceSoftware/planmap-plugin
+claude plugin marketplace add planmap-ai/planmap-plugin
 claude plugin install planmap@planmap
 ```
 
-Inside a session the same is `/plugin marketplace add SapienceSoftware/planmap-plugin`, then
+Inside a session the same is `/plugin marketplace add planmap-ai/planmap-plugin`, then
 `/plugin install planmap@planmap`. Restart Claude Code with `PLANMAP_API_KEY` set. The server
 appears as `plugin:planmap:planmap` in `claude mcp list`.
 
@@ -77,7 +77,7 @@ Without the plugin, add the server and install the skill into `~/.claude/skills`
 
 ```sh
 claude mcp add --transport http --scope user planmap https://mcp.planmap.com/mcp --header 'X-API-Key: ${PLANMAP_API_KEY}'
-mkdir -p ~/.claude/skills && curl -fsSL https://github.com/SapienceSoftware/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
+mkdir -p ~/.claude/skills && curl -fsSL https://github.com/planmap-ai/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
 ```
 
 Keep the single quotes: Claude Code stores `${PLANMAP_API_KEY}` as written and fills it in from
@@ -103,7 +103,7 @@ person runs with their own key.
 Skill: upload it as a zip. Build the zip:
 
 ```sh
-mkdir -p planmap-skill && curl -fsSL https://github.com/SapienceSoftware/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C planmap-skill --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap && (cd planmap-skill && zip -r ../planmap-skill.zip planmap)
+mkdir -p planmap-skill && curl -fsSL https://github.com/planmap-ai/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C planmap-skill --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap && (cd planmap-skill && zip -r ../planmap-skill.zip planmap)
 ```
 
 Then **Customize → Skills → Add → Upload skill**, choose `planmap-skill.zip`, and turn the skill
@@ -169,7 +169,7 @@ there instead of a shell profile. Check with `hermes mcp test planmap`.
 Skill: install it into the Hermes skills folder:
 
 ```sh
-mkdir -p "${HERMES_HOME:-$HOME/.hermes}/skills" && curl -fsSL https://github.com/SapienceSoftware/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C "${HERMES_HOME:-$HOME/.hermes}/skills" --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
+mkdir -p "${HERMES_HOME:-$HOME/.hermes}/skills" && curl -fsSL https://github.com/planmap-ai/planmap-plugin/archive/refs/heads/main.tar.gz | tar -xz -C "${HERMES_HOME:-$HOME/.hermes}/skills" --strip-components=4 planmap-plugin-main/plugins/planmap/skills/planmap
 ```
 
 Check with `hermes skills list`.
@@ -195,7 +195,7 @@ Check with `grok mcp doctor` (planmap: tools discovered). Skill: the one-line in
 (`~/.agents/skills`); `~/.grok/skills` works too.
 
 Grok can also install the Claude Code plugin above, which brings the server, the skill and the
-commands: `grok plugin marketplace add SapienceSoftware/planmap-plugin`, then
+commands: `grok plugin marketplace add planmap-ai/planmap-plugin`, then
 `grok plugin install planmap --trust`.
 
 ### xAI API (remote MCP tool)
@@ -314,4 +314,4 @@ progress, comments, sharing, Trash, archive or search.
 
 - Guide for agents: https://planmap.com/docs/agents
 - MCP server and tool reference: https://planmap.com/docs/mcp
-- Source of the plugin and skill: https://github.com/SapienceSoftware/planmap-plugin
+- Source of the plugin and skill: https://github.com/planmap-ai/planmap-plugin
