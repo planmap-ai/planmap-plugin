@@ -57,6 +57,10 @@ first change to a plan.
   (look for `goal_tasks_add`, `goal_tasks_list`, `goal_task_update`). Put concrete to-dos there,
   not as `- [ ]` lines in the guide, and never turn tasks into goals unless the user asks.
   Ticking a task (`goal_task_done_set`) is the user's own progress and never completes the goal.
+- **Say who does each task when a goal mixes your work and the user's.** Pass `assignee: "agent"`
+  for tasks you will do and `"me"` for the user's (`"agent"` needs `X-Agent-Name` in your MCP
+  config; check with `agent_name_get`). Leave tasks unassigned when the user does them all.
+  `tasks_assigned_list {assignee: "agent"}` finds your open tasks across plans.
 
 ## Security
 
